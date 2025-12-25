@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm Booking | Table Tap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* --- THEME OVERRIDES --- */
+  body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #f5f5f5; min-height: 100vh; display: flex; align-items: center; }
+  
+  /* Card & Form */
+  .card-booking {
+    background-color: #3e2723;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: none;
+    border-top: 5px solid #ffb74d;
+  }
+  .booking-title { color: #ffb74d; text-align: center; }
+  .booking-subtitle { text-align: center; color: #ccc; font-size: 0.9rem; }
+  
+  .form-label { font-weight: 500; margin-bottom: 5px; color: #f5f5f5;}
+  .form-control-dark { background: #5d4037; border: 1px solid #795548; color: white; border-radius: 8px; }
+  .form-control-dark:focus { border-color: #ffb74d; outline: none; box-shadow: none; background: #5d4037; color: white; }
+
+  /* Bill Section */
+  .bill-summary { background: #5d4037; padding: 1rem; border-radius: 10px; }
+  .bill-title { color: #ffcc80; font-size: 1.2rem; margin-bottom: 1rem; }
+  .table-bill { color: #f5f5f5; margin-bottom: 0;}
+  .table-bill td { padding: 0.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .table-bill tr:last-child td { border: none; font-weight: 700; color: #ffb74d; font-size: 1.1rem; }
+
+  /* Buttons & Links */
+  .btn-gold-block { width: 100%; padding: 12px; background-color: #ffb74d; color: #3e2723; border: none; border-radius: 30px; font-size: 1.1rem; font-weight: bold; transition: transform 0.2s; }
+  .btn-gold-block:hover { background-color: #ffa726; transform: translateY(-2px); color: #3e2723;}
+  .back-link { display: block; text-align: center; color: #aaa; text-decoration: none; font-size: 0.9rem; transition: color 0.3s;}
+  .back-link:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 col-xl-5">
+      <div class="card card-booking p-4 p-md-5">
+        <h2 class="booking-title">Secure Your Table</h2>
+        <p class="booking-subtitle mb-4">at <span id="venueNameDisplay" style="color:#ffb74d; font-weight:bold;">...</span></p>
+
+        <form onsubmit="confirmBooking(event)">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="userName" class="form-control form-control-dark" required placeholder="John Doe">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="userEmail" class="form-control form-control-dark" required placeholder="email@example.com">
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label">Date</label>
+              <input type="date" id="bookDate" class="form-control form-control-dark" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Time</label>
+              <input type="time" id="bookTime" class="form-control form-control-dark" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Number of Guests</label>
+            <input type="number" id="guests" class="form-control form-control-dark" min="1" max="20" value="1" onchange="updateBill()" onkeyup="updateBill()">
+          </div>
+
+          <div class="bill-summary mb-4">
+            <h3 class="bill-title mt-0">Sample Bill</h3>
+            <table class="table table-borderless table-bill">
+              <tr>
+                <td>Price per Guest</td>
+                <td id="pricePerGuest">₹0</td>
+              </tr>
+              <tr>
+                <td>Guest Count</td>
+                <td id="guestCountDisplay">1</td>
+              </tr>
+              <tr>
+                <td><strong>Total Payable</strong></td>
+                <td id="finalBill">₹0</td>
+              </tr>
+            </table>
+          </div>
+
+          <button type="submit" class="btn btn-gold-block">Book Your Table</button>
+        </form>
+
+        <a href="home page.html" class="back-link mt-3">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const venueName = params.get("name") || "Table Tap Venue";
+  const basePrice = parseInt(params.get("price")) || 500;
+ 
+  document.getElementById("venueNameDisplay").textContent = venueName;
+
+  
+  const loggedUser = JSON.parse(localStorage.getItem("userData"));
+  if(loggedUser) {
+    document.getElementById("userName").value = loggedUser.name || "";
+    document.getElementById("userEmail").value = loggedUser.email || "";
+  }
+
+  
+  function updateBill() {
+    
+    let guests = parseInt(document.getElementById("guests").value);
+    
+   
+    if (isNaN(guests) || guests < 1) {
+        guests = 1;
+    }
+
+  
+    const total = basePrice * guests;
+
+    
+    document.getElementById("pricePerGuest").textContent = "₹" + basePrice;
+    document.getElementById("guestCountDisplay").textContent = guests;
+    document.getElementById("finalBill").textContent = "₹" + total;
+    
+    return total;
+  }
+
+
+  updateBill();
+
+  
+  function confirmBooking(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("userName").value;
+    const email = document.getElementById("userEmail").value;
+    const date = document.getElementById("bookDate").value;
+    const time = document.getElementById("bookTime").value;
+    const guests = document.getElementById("guests").value;
+    const bill = updateBill(); 
+
+    const bookingData = {
+      userName: name,
+      email: email,
+      venueName: venueName,
+      guests: guests,
+      date: date,
+      time: time,
+      billAmount: bill,
+      timestamp: new Date().toISOString()
+    };
+
+    const existingBookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    existingBookings.push(bookingData);
+    localStorage.setItem('bookings', JSON.stringify(existingBookings));
+
+    alert(`Table Confirmed at ${venueName} for ${guests} guests!\nTotal Payable: ₹${bill}`);
+    window.location.href = "home page.html";
+  }
+</script>
+
+</body>
+</html>

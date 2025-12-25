@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Table Tap</title>
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #fff; }
+    .signup-section {
+      display: flex; justify-content: center; align-items: center; height: 100vh;
+      background: linear-gradient(rgba(62,39,35,0.9), rgba(62,39,35,0.9)), 
+                  url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    }
+    .signup-card {
+      background-color: #3e2723; padding: 2.5rem; border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4); width: 350px; text-align: center;
+    }
+    .signup-card h2 { color: #ffb74d; margin-top: 0; }
+    .input-group { margin-bottom: 1rem; text-align: left; }
+    label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.9rem; }
+    input, select {
+      width: 100%; padding: 0.8rem; border: none; border-radius: 8px;
+      background-color: #5d4037; color: #fff; font-size: 1rem; box-sizing: border-box;
+    }
+    button {
+      width: 100%; padding: 0.8rem; background-color: #ffb74d; border: none;
+      border-radius: 8px; color: #3e2723; font-size: 1rem; font-weight: bold;
+      cursor: pointer; margin-top: 10px; transition: 0.3s;
+    }
+    button:hover { background-color: #ffa726; }
+    p { margin-top: 1rem; font-size: 0.9rem; }
+    a { color: #ffb74d; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<section class="signup-section">
+  <div class="signup-card">
+    <h2>Create Account</h2>
+    
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="amit yadav">
+    </div>
+
+    <div class="input-group">
+      <label>Email Address</label>
+      <input type="email" id="regEmail" placeholder="email@example.com" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="regPass" placeholder="******" required>
+    </div>
+
+    <div class="input-group">
+      <label>I am a...</label>
+      <select id="regRole">
+        <option value="user">User (Customer)</option>
+        <option value="owner">Restaurant/cafe Owner</option>
+      </select>
+    </div>
+
+    <button onclick="registerUser()">Sign Up</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</section>
+
+<script>
+  function registerUser() {
+    const name = document.getElementById("regName").value;
+    const email = document.getElementById("regEmail").value;
+    const pass = document.getElementById("regPass").value;
+    const role = document.getElementById("regRole").value;
+
+   
+    if(email === "akyadav151947@gmail.com" && pass === "321") {
+        alert("Admin Identified. Redirecting to Management Dashboard...");
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "management.html";
+        return; 
+    }
+
+    if(name === "" || email === "" || pass === "") {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    if (role === 'user') {
+      const userList = JSON.parse(localStorage.getItem("userDatabase")) || [];
+      
+      if(userList.some(u => u.email === email)) {
+        alert("This email is already registered as a User!");
+        return;
+      }
+
+      userList.push({ name: name, email: email, pass: pass, date: new Date().toLocaleDateString() });
+      localStorage.setItem("userDatabase", JSON.stringify(userList));
+      
+      alert("User Account Created Successfully! Please Login.");
+      window.location.href = "login.html";
+
+    } else {
+      const ownerList = JSON.parse(localStorage.getItem("ownerDatabase")) || [];
+
+      if(ownerList.some(o => o.email === email)) {
+        alert("This email is already registered as an Owner!");
+        return;
+      }
+
+      ownerList.push({ name: name, email: email, pass: pass, date: new Date().toLocaleDateString() });
+      localStorage.setItem("ownerDatabase", JSON.stringify(ownerList));
+
+      alert("Owner Account Created Successfully! Please Login.");
+      window.location.href = "login.html";
+    }
+  }
+</script>
+
+</body>
+</html>

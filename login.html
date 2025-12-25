@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Table Tap</title>
+
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #fff; }
+    .login-section {
+      display: flex; justify-content: center; align-items: center; height: 100vh;
+      background: linear-gradient(rgba(62,39,35,0.9), rgba(62,39,35,0.9)), 
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    }
+    .login-card {
+      background-color: #3e2723; padding: 2.5rem; border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4); width: 350px; text-align: center;
+    }
+    .login-card h2 { color: #ffb74d; }
+    .login-card input {
+      width: 100%; padding: 0.8rem; margin-bottom: 1.2rem; border: none; border-radius: 8px;
+      background-color: #5d4037; color: #fff; font-size: 1rem; box-sizing: border-box;
+    }
+    .login-card button {
+      width: 100%; padding: 0.8rem; background-color: #ffb74d; border: none; border-radius: 8px;
+      color: #3e2723; font-size: 1rem; cursor: pointer; margin-top: 10px; font-weight: bold;
+    }
+    .login-card button:hover { background-color: #ffa726; }
+    .login-card a { color: #ffb74d; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<section class="login-section">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email Address" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+
+    <button onclick="loginAsUser()">Login as User</button>
+    <button onclick="loginAsOwner()">Login as Owner</button>
+  
+    <p style="margin-top:10px; font-size:0.8rem; opacity:0.7; cursor:pointer;" onclick="loginAsAdmin()">Admin Login</p>
+
+    <p>Don't have an account? <a href="Signup.html">Sign up</a></p>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const autoEmail = localStorage.getItem("autoFillEmail");
+    const autoPass = localStorage.getItem("autoFillPass");
+    
+    if(autoEmail && autoPass) {
+        
+        document.getElementById("loginEmail").value = autoEmail;
+        document.getElementById("loginPassword").value = autoPass;
+        
+        localStorage.removeItem("autoFillEmail");
+        localStorage.removeItem("autoFillPass");
+        
+    }
+});
+
+function loginAsUser() {
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPassword").value;
+
+  const userList = JSON.parse(localStorage.getItem("userDatabase")) || [];
+  const foundUser = userList.find(u => u.email === email && u.pass === pass);
+
+  if (foundUser) {
+      alert("User Login Successful!");
+      localStorage.setItem("userData", JSON.stringify(foundUser));
+      localStorage.setItem("isLoggedIn", "true");
+      window.location.href = "home page.html";
+  } else {
+      if(email === "akyadav151947@gmail.com" && pass === "321") { loginAsAdmin(); return; }
+      
+      alert("Invalid Email or Password (or you haven't signed up yet).");
+  }
+}
+
+function loginAsOwner() {
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPassword").value;
+
+  const ownerList = JSON.parse(localStorage.getItem("ownerDatabase")) || [];
+  const foundOwner = ownerList.find(o => o.email === email && o.pass === pass);
+
+  if (foundOwner) {
+    alert("Owner Login Successful!");
+    localStorage.setItem("currentOwner", JSON.stringify(foundOwner));
+    localStorage.setItem("ownerLoggedIn", "true");
+    window.location.href = "registration.html";
+  } else {
+    if(email === "akyadav151947@gmail.com" && pass === "321") { loginAsAdmin(); return; }
+
+    alert("Invalid Owner Credentials.");
+  }
+}
+
+function loginAsAdmin() {
+    const email = document.getElementById("loginEmail").value;
+    const pass = document.getElementById("loginPassword").value;
+    
+    if(email === "akyadav151947@gmail.com" && pass === "321") {
+        alert("Admin Identified. Redirecting to Management Dashboard...");
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "management.html";
+    } else {
+        alert("Admin Access Denied.");
+    }
+}
+</script>
+
+</body>
+</html>

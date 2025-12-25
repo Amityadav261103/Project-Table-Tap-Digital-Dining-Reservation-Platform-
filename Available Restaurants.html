@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Booking — Mumbai</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ /* --- THEME OVERRIDES --- */
+body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #f5f5f5; }
+/* Navbar */
+.navbar-custom { background-color: #3e2723; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.logo-text { font-size: 1.5rem; font-weight: bold; color: #ffb74d !important; }
+.nav-link-custom { color: #f5f5f5 !important; font-weight: 500; transition: color 0.3s; }
+.nav-link-custom:hover { color: #ffb74d !important; }
+.logo-img { height: 45px; width: 45px; border-radius: 50%; object-fit: cover; }
+
+/* Main Container Card */
+.card-restaurant-detail { background-color: #3e2723; border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); color: #f5f5f5;}
+.restaurant-header-img { width: 100%; height: 350px; object-fit: cover; border-bottom: 4px solid #ffb74d; }
+.restaurant-title { color: #ffb74d; font-size: 2rem; font-weight: 700; }
+.restaurant-info { color: #d7ccc8; font-size: 1rem; }
+
+/* Inner Sections (Offers, Bill, Map) */
+.inner-section { background: #5d4037; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; }
+.section-title { color: #ffcc80; margin-bottom: 1rem; font-weight: 600; }
+
+/* Offers */
+.offer-badge { background-color: #ffb74d; color: #3e2723; font-weight: 600; font-size: 0.9rem; padding: 0.5em 1em; transition: all 0.3s ease; }
+.offer-badge:hover { background-color: #ffa726; transform: scale(1.05); color: #3e2723;}
+
+/* Bill Table */
+.table-bill { color: #f5f5f5; }
+.table-bill td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 0.8rem; }
+.table-bill tr:last-child td { border-bottom: none; font-weight: 700; color: #ffb74d; font-size: 1.1rem; }
+
+/* Buttons */
+.btn-gold-pill-lg { background-color: #ffb74d; color: #3e2723; border: none; padding: 0.8rem 2.5rem; font-size: 1.1rem; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.3s; font-weight: 600; display: inline-block; }
+.btn-gold-pill-lg:hover { background-color: #ffa726; transform: translateY(-2px); color:#3e2723;}
+iframe { width: 100%; height: 300px; border: none; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-md navbar-custom py-3">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="home page.html">
+        <img src="Image Nov 12, 2025, 05_07_35 PM.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Table Tap</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="home page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="restaurant.html">Restaurants</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="cafe.html">Cafe</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container my-5" style="max-width: 900px;">
+  <div class="card card-restaurant-detail">
+    <img id="restaurant-img" src="" alt="Restaurant Image" class="card-img-top restaurant-header-img" onerror="this.src='https://b.zmtcdn.com/data/pictures/1/19616411/6a8f5154246c3d2797e3921202d42835_featured_v2.jpg'">
+
+    <div class="card-body p-4 p-md-5">
+      <h1 id="restaurant-name" class="restaurant-title mb-3"></h1>
+      <p id="restaurant-location" class="restaurant-info mb-1"></p>
+      <p id="restaurant-time" class="restaurant-info mb-4"></p>
+
+      <div class="inner-section" id="offers-container" style="display: none;">
+         <div class="d-flex flex-wrap gap-2" id="offers"></div>
+      </div>
+
+      <div class="inner-section" id="booking-section">
+        <h3 class="section-title">Sample Bill</h3>
+        <table class="table table-borderless table-bill mb-4">
+          <tr><td>Total Bill</td><td id="total"></td></tr>
+          <tr><td>Discount</td><td id="discount"></td></tr>
+          <tr><td><strong>You Pay (Per Person)</strong></td><td id="you-pay"></td></tr>
+        </table>
+        <button onclick="goToBooking()" class="btn-gold-pill-lg">Book Your Table</button>
+      </div>
+
+      <div class="inner-section mb-0">
+        <h3 class="section-title">Location on Map</h3>
+        <iframe id="restaurant-map" src="" loading="lazy" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const originalRestaurants = [
+    { id: 1, name: "Cray Craft", location: "Andheri East, Mumbai", time: "Today, 12:00 PM - 01:00 AM", image: "https://b.zmtcdn.com/data/pictures/1/19616411/6a8f5154246c3d2797e3921202d42835_featured_v2.jpg", offers: ["Flat ₹200 Off", "Up to 25% Off"], bill: { total: 2000, discount: 200 }, map: "https://www.google.com/maps?q=Cray+Craft+Andheri+East+Mumbai&output=embed" },
+    { id: 2, name: "Neelkanth Restaurant", location: "Omkareshwar, Mumbai", time: "Today, 11:00 AM - 11:00 PM", image: "https://content.jdmagicbox.com/comp/omkareshwar/z3/9999p7280.7280.220522005649.y3z3/catalogue/neelkanth-restaurant-omkareshwar-omkareshwar-h-o-omkareshwar-2r00x7gxgg.jpg", offers: ["Flat ₹150 Off", "10% Cashback"], bill: { total: 1500, discount: 150 }, map: "https://www.google.com/maps?q=Neelkanth+Restaurant+Omkareshwar+Mumbai&output=embed" },
+    { id: 3, name: "The Urban Lounge", location: "Bandra West, Mumbai", time: "Today, 01:00 PM - 02:00 AM", image: "https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg", offers: ["Free Dessert", "Upto 20% Off"], bill: { total: 1800, discount: 300 }, map: "https://www.google.com/maps?q=The+Urban+Lounge+Bandra+Mumbai&output=embed" },
+    { id: 4, name: "Trishna", location: "Fort, Mumbai", time: "Today, 12:30 PM - 11:30 PM", image: "https://b.zmtcdn.com/data/pictures/8/38928/21057c156e0465a98a5d70fafe7caa0d.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["Free Drink", "₹250 Off"], bill: { total: 2400, discount: 250 }, map: "https://www.google.com/maps?q=Trishna+Fort+Mumbai&output=embed" },
+    { id: 5, name: "The Bombay Canteen", location: "Lower Parel", time: "Today, 12:00 PM - 12:00 AM", image: "https://b.zmtcdn.com/data/pictures/2/16541542/f21acb9177fa9530225aa94571728e6e.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["Flat ₹300 Off", "15% Cashback"], bill: { total: 2800, discount: 300 }, map: "https://www.google.com/maps?q=The+Bombay+Canteen+Lower+Parel+Mumbai&output=embed" },
+    { id: 6, name: "Britannia & Co. Restaurant", location: "Fort, Mumbai", time: "Today, 11:30 AM - 11:00 PM", image: "https://images.unsplash.com/photo-1541542684-5e7a2c1a1d5b", offers: ["10% Off", "Free Dessert"], bill: { total: 1600, discount: 160 }, map: "https://www.google.com/maps?q=Britannia+and+Co+Restaurant+Fort+Mumbai&output=embed" },
+    { id: 7, name: "Leopold Cafe", location: "Colaba", time: "Today, 11:00 AM - 01:00 AM", image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1", offers: ["₹200 Off", "Buy 2 Get 1 Beer"], bill: { total: 2100, discount: 200 }, map: "https://www.google.com/maps?q=Leopold+Cafe+Colaba+Mumbai&output=embed" },
+    { id: 8, name: "Bademiya", location: "Colaba", time: "Today, 05:00 PM - 03:00 AM", image: "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg", offers: ["Flat ₹100 Off", "Late Night Offer"], bill: { total: 1200, discount: 100 }, map: "https://www.google.com/maps?q=Bademiya+Colaba+Mumbai&output=embed" },
+    { id: 9, name: "O Pedro", location: "Bandra West", time: "Today, 12:00 PM - 12:00 AM", image: "https://images.unsplash.com/photo-1551218808-94e220e084d2", offers: ["20% Off on Drinks", "₹300 Off"], bill: { total: 2600, discount: 300 }, map: "https://www.google.com/maps?q=O+Pedro+Bandra+Mumbai&output=embed" },
+    { id: 10, name: "Olive Bar & Kitchen", location: "Khar / Bandra", time: "Today, 12:30 PM - 12:30 AM", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", offers: ["Free Cocktail", "15% Off"], bill: { total: 2800, discount: 420 }, map: "https://www.google.com/maps?q=Olive+Bar+and+Kitchen+Bandra+Mumbai&output=embed" },
+    { id: 11, name: "Yauatcha", location: "Bandra Kurla Complex", time: "Today, 12:00 PM - 11:30 PM", image: "https://b.zmtcdn.com/data/pictures/chains/5/39675/9788bc71d8141a9d4023b6e4cbc26be9.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["₹250 Off", "Free Dim Sum"], bill: { total: 2400, discount: 250 }, map: "https://www.google.com/maps?q=Yauatcha+BKC+Mumbai&output=embed" },
+    { id: 12, name: "Masala Library", location: "BKC, Lower Parel", time: "Today, 12:00 PM - 11:00 PM", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", offers: ["10% Off", "₹400 Off Dinner"], bill: { total: 3500, discount: 400 }, map: "https://www.google.com/maps?q=Masala+Library+BKC+Mumbai&output=embed" },
+    { id: 13, name: "The Table", location: "Colaba", time: "Today, 12:00 PM - 12:00 AM", image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1", offers: ["Free Dessert", "₹250 Off"], bill: { total: 2200, discount: 250 }, map: "https://www.google.com/maps?q=The+Table+Colaba+Mumbai&output=embed" },
+    { id: 14, name: "Prithvi Cafe", location: "Juhu", time: "Today, 09:00 AM - 11:00 PM", image: "https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg", offers: ["Flat ₹100 Off", "Student Discount"], bill: { total: 900, discount: 100 }, map: "https://www.google.com/maps?q=Prithvi+Cafe+Juhu+Mumbai&output=embed" },
+    { id: 15, name: "Bombay Adda", location: "Andheri West", time: "Today, 12:00 PM - 01:00 AM", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", offers: ["Free Entry", "20% Off Food"], bill: { total: 2500, discount: 300 }, map: "https://www.google.com/maps?q=Bombay+Adda+Andheri+Mumbai&output=embed" },
+    { id: 16, name: "Gajalee", location: "Vile Parle / Juhu", time: "Today, 11:30 AM - 11:00 PM", image: "https://b.zmtcdn.com/data/pictures/6/35186/ab7a5b58740024fa44888dea405eab05.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["₹150 Off", "Seafood Combo Offer"], bill: { total: 2000, discount: 150 }, map: "https://www.google.com/maps?q=Gajalee+Juhu+Mumbai&output=embed" },
+    { id: 17, name: "Mahesh Lunch Home", location: "Juhu", time: "Today, 11:30 AM - 11:30 PM", image: "https://b.zmtcdn.com/data/pictures/chains/1/32951/a1c5d7ceb1ac76b6c088064413e6742a.jpeg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["Flat ₹200 Off", "Free Fish Curry"], bill: { total: 2300, discount: 200 }, map: "https://www.google.com/maps?q=Mahesh+Lunch+Home+Juhu+Mumbai&output=embed" },
+    { id: 18, name: "Café Mondegar", location: "Colaba", time: "Today, 09:00 AM - 11:30 PM", image: "https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg", offers: ["Free Coffee", "₹100 Off"], bill: { total: 1200, discount: 100 }, map: "https://www.google.com/maps?q=Cafe+Mondegar+Colaba+Mumbai&output=embed" },
+    { id: 19, name: "Sardar Pav Bhaji", location: "Tardeo", time: "Today, 11:00 AM - 12:00 AM", image: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg", offers: ["₹50 Off", "Extra Butter Free"], bill: { total: 600, discount: 50 }, map: "https://www.google.com/maps?q=Sardar+Pav+Bhaji+Tardeo+Mumbai&output=embed" },
+    { id: 20, name: "Kyani & Co.", location: "Marine Lines", time: "Today, 08:00 AM - 10:30 PM", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", offers: ["Tea + Bun Maska Free", "₹50 Off"], bill: { total: 700, discount: 50 }, map: "https://www.google.com/maps?q=Kyani+and+Co+Marine+Lines+Mumbai&output=embed" },
+    { id: 21, name: "Cannon Pav Bhaji", location: "Bandra West", time: "Today, 11:00 AM - 11:00 PM", image: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg", offers: ["₹50 Off", "Buy 1 Get 1 Pav Bhaji"], bill: { total: 700, discount: 50 }, map: "https://www.google.com/maps?q=Cannon+Pav+Bhaji+Bandra+Mumbai&output=embed" },
+    { id: 22, name: "Candies", location: "Bandra West", time: "Today, 09:00 AM - 10:00 PM", image: "https://b.zmtcdn.com/data/pictures/chains/7/37237/1ba9cb9dea17435a90986344db81b125.jpg?output-format=webp&fit=around|300:273&crop=300:273;*,*", offers: ["10% Off", "Free Cupcake"], bill: { total: 900, discount: 90 }, map: "https://www.google.com/maps?q=Candies+Bandra+Mumbai&output=embed" },
+    { id: 23, name: "Swati Snacks", location: "Tardeo", time: "Today, 10:00 AM - 10:30 PM", image: "https://b.zmtcdn.com/data/reviews_photos/a20/6fd2e907b666f04578e28e7e0bc33a20_1599396970.JPG?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["₹100 Off", "Free Jalebi"], bill: { total: 800, discount: 100 }, map: "https://www.google.com/maps?q=Swati+Snacks+Tardeo+Mumbai&output=embed" },
+    { id: 24, name: "Cafe Irani Chai", location: "Fort / Girgaon", time: "Today, 08:00 AM - 10:00 PM", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", offers: ["Free Bun Maska", "₹50 Off"], bill: { total: 600, discount: 50 }, map: "https://www.google.com/maps?q=Cafe+Irani+Chai+Girgaon+Mumbai&output=embed" },
+    { id: 25, name: "Masala Khan", location: "Andheri East", time: "Today, 12:00 PM - 11:30 PM", image: "https://b.zmtcdn.com/data/pictures/chains/6/21668796/1737004424e160dc28-ed86-4849-9a4e-35eaf29377ca.jpg?output-format=webp&fit=around|300:273&crop=300:273;*,*", offers: ["₹150 Off", "15% Off Dinner"], bill: { total: 1400, discount: 150 }, map: "https://www.google.com/maps?q=Masala+Khan+Andheri+Mumbai&output=embed" },
+    { id: 26, name: "The Bohri Kitchen", location: "Fort / Byculla", time: "Today, 12:00 PM - 11:00 PM", image: "https://b.zmtcdn.com/data/pictures/5/18216875/16e6674e05f20fc5339d353c81a4511a.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["Free Starter", "₹200 Off"], bill: { total: 1800, discount: 200 }, map: "https://www.google.com/maps?q=The+Bohri+Kitchen+Byculla+Mumbai&output=embed" },
+    { id: 27, name: "Rajdhani Thali", location: "Multiple outlets — Mumbai", time: "Today, 11:30 AM - 11:00 PM", image: "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg", offers: ["Flat ₹100 Off", "Unlimited Thali Offer"], bill: { total: 900, discount: 100 }, map: "https://www.google.com/maps?q=Rajdhani+Thali+Mumbai&output=embed" },
+    { id: 28, name: "Shree Thaker Bhojanalay", location: "Kalbadevi", time: "Today, 11:00 AM - 10:30 PM", image: "https://b.zmtcdn.com/data/reviews_photos/f4e/b0af582f72392f7f5de6aebde4724f4e_1532956676.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["₹150 Off", "Free Sweet Dish"], bill: { total: 1000, discount: 150 }, map: "https://www.google.com/maps?q=Shree+Thaker+Bhojanalay+Kalbadevi+Mumbai&output=embed" },
+    { id: 29, name: "Woodside Inn", location: "Bandra", time: "Today, 12:00 PM - 12:30 AM", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", offers: ["Happy Hours 1+1", "₹200 Off"], bill: { total: 1600, discount: 200 }, map: "https://www.google.com/maps?q=Woodside+Inn+Bandra+Mumbai&output=embed" },
+    { id: 30, name: "Glocal Junction", location: "Santacruz", time: "Today, 12:00 PM - 12:30 AM", image: "https://b.zmtcdn.com/data/pictures/4/18447034/7039f697e78a0ee808054237fdc40297.jpg?fit=around|771.75:416.25&crop=771.75:416.25;*,*", offers: ["10% Off on Drinks", "₹150 Off"], bill: { total: 1700, discount: 150 }, map: "https://www.google.com/maps?q=Glocal+Junction+Santacruz+Mumbai&output=embed" }
+  ];
+
+  const customRestData = JSON.parse(localStorage.getItem('customRestaurants')) || [];
+  const customRest = customRestData.map((r, i) => ({
+    ...r,
+    id: 30 + i + 1, 
+    time: "Today, 11:00 AM - 11:00 PM"
+  }));
+
+  const allRestaurants = [...originalRestaurants, ...customRest];
+
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get("id")) || 1;
+
+  const restaurant = allRestaurants.find(r => r.id === id);
+
+  if (restaurant) {
+    document.getElementById("restaurant-img").src = restaurant.image;
+    document.getElementById("restaurant-name").textContent = restaurant.name;
+    document.getElementById("restaurant-location").textContent = restaurant.location;
+    document.getElementById("restaurant-time").textContent = restaurant.time;
+    
+    if(restaurant.bill) {
+        document.getElementById("total").textContent = `₹${restaurant.bill.total}`;
+        document.getElementById("discount").textContent = `₹${restaurant.bill.discount}`;
+        document.getElementById("you-pay").textContent = `₹${restaurant.bill.total - restaurant.bill.discount}`;
+    }
+    
+    document.getElementById("restaurant-map").src = restaurant.map;
+
+    const offerBox = document.getElementById("offers");
+    const offerContainer = document.getElementById("offers-container");
+
+    if(restaurant.offers && restaurant.offers.length > 0) {
+        offerContainer.style.display = "block";
+        restaurant.offers.forEach(offer => {
+          const span = document.createElement("span");
+          span.className = "badge rounded-pill offer-badge";
+          span.textContent = offer;
+          offerBox.appendChild(span);
+        });
+    }
+  } else {
+    document.querySelector('.container').innerHTML = "<h2 class='text-center mt-5' style='color:#ccc;'>Restaurant not found</h2>";
+  }
+
+  function goToBooking() {
+      const name = document.getElementById("restaurant-name").textContent;
+      
+      
+      const priceText = document.getElementById("you-pay").textContent;
+      const price = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+
+      window.location.href = `booking_page.html?name=${encodeURIComponent(name)}&price=${price}`;
+  }
+</script>
+
+</body>
+</html>

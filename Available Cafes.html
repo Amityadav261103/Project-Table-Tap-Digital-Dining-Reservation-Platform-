@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Booking — Mumbai</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ /* --- THEME OVERRIDES --- */
+body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #f5f5f5; }
+/* Navbar */
+.navbar-custom { background-color: #3e2723; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.logo-text { font-size: 1.5rem; font-weight: bold; color: #ffb74d !important; }
+.nav-link-custom { color: #f5f5f5 !important; font-weight: 500; transition: color 0.3s; }
+.nav-link-custom:hover { color: #ffb74d !important; }
+.logo-img { height: 45px; width: 45px; border-radius: 50%; object-fit: cover; }
+
+/* Main Container Card */
+.card-restaurant-detail { background-color: #3e2723; border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); color: #f5f5f5;}
+.restaurant-header-img { width: 100%; height: 350px; object-fit: cover; border-bottom: 4px solid #ffb74d; }
+.restaurant-title { color: #ffb74d; font-size: 2rem; font-weight: 700; }
+.restaurant-info { color: #d7ccc8; font-size: 1rem; }
+
+/* Inner Sections (Offers, Bill, Map) */
+.inner-section { background: #5d4037; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; }
+.section-title { color: #ffcc80; margin-bottom: 1rem; font-weight: 600; }
+
+/* Offers */
+.offer-badge { background-color: #ffb74d; color: #3e2723; font-weight: 600; font-size: 0.9rem; padding: 0.5em 1em; transition: all 0.3s ease; }
+.offer-badge:hover { background-color: #ffa726; transform: scale(1.05); color: #3e2723;}
+
+/* Bill Table */
+.table-bill { color: #f5f5f5; }
+.table-bill td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 0.8rem; }
+.table-bill tr:last-child td { border-bottom: none; font-weight: 700; color: #ffb74d; font-size: 1.1rem; }
+
+/* Buttons */
+.btn-gold-pill-lg { background-color: #ffb74d; color: #3e2723; border: none; padding: 0.8rem 2.5rem; font-size: 1.1rem; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.3s; font-weight: 600; display: inline-block; }
+.btn-gold-pill-lg:hover { background-color: #ffa726; transform: translateY(-2px); color:#3e2723;}
+iframe { width: 100%; height: 300px; border: none; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-md navbar-custom py-3">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="home page.html">
+        <img src="Image Nov 12, 2025, 05_07_35 PM.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Table Tap</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="home page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="cafe.html">Cafés</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="restaurant.html">Restaurant</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container my-5" style="max-width: 900px;">
+  <div class="card card-restaurant-detail">
+    <img id="restaurant-img" src="" alt="Cafe Image" class="card-img-top restaurant-header-img" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de'">
+
+    <div class="card-body p-4 p-md-5">
+      <h1 id="restaurant-name" class="restaurant-title mb-3"></h1>
+      <p id="restaurant-location" class="restaurant-info mb-1"></p>
+      <p id="restaurant-time" class="restaurant-info mb-4"></p>
+
+      <div class="inner-section" id="offers-container" style="display: none;">
+         <div class="d-flex flex-wrap gap-2" id="offers"></div>
+      </div>
+
+      <div class="inner-section" id="booking-section">
+        <h3 class="section-title">Sample Bill</h3>
+        <table class="table table-borderless table-bill mb-4">
+          <tr><td>Total Bill</td><td id="total"></td></tr>
+          <tr><td>Discount</td><td id="discount"></td></tr>
+          <tr><td><strong>You Pay (Per Person)</strong></td><td id="you-pay"></td></tr>
+        </table>
+        <button onclick="goToBooking()" class="btn-gold-pill-lg">Book Your Table</button>
+      </div>
+
+      <div class="inner-section mb-0">
+        <h3 class="section-title">Location on Map</h3>
+        <iframe id="restaurant-map" src="" loading="lazy" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+const originalCafes = [
+  { id: 1, name: "Starbucks Coffee", location: "Bandra West", time: "8 AM – 11 PM", image: "https://images.unsplash.com/photo-1541167760496-1628856ab772", offers: ["₹50 Off", "Free Extra Shot"], bill: { total: 600, discount: 50 }, map: "https://www.google.com/maps?q=Starbucks+Bandra+West+Mumbai&output=embed" },
+  { id: 2, name: "Blue Tokai Coffee Roasters", location: "Mahim", time: "9 AM – 10 PM", image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93", offers: ["10% Off", "Free Cookie"], bill: { total: 450, discount: 45 }, map: "https://www.google.com/maps?q=Blue+Tokai+Mahim+Mumbai&output=embed" },
+  { id: 3, name: "Le15 Café", location: "Colaba", time: "10 AM – 11 PM", image: "https://images.unsplash.com/photo-1470338745628-171cf53de3a8", offers: ["₹70 Off", "Free Pastry"], bill: { total: 700, discount: 70 }, map: "https://www.google.com/maps?q=Le15+Cafe+Colaba+Mumbai&output=embed" },
+  { id: 4, name: "Suzette Creperie", location: "Bandra / BKC", time: "9 AM – 10 PM", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4", offers: ["15% Off", "Free Cold Coffee"], bill: { total: 800, discount: 120 }, map: "https://www.google.com/maps?q=Suzette+Creperie+Bandra+Mumbai&output=embed" },
+  { id: 5, name: "The Bagel Shop", location: "Bandra West", time: "8 AM – 10 PM", image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e", offers: ["₹80 Off", "Free Tea"], bill: { total: 700, discount: 80 }, map: "https://www.google.com/maps?q=The+Bagel+Shop+Bandra+Mumbai&output=embed" }
+];
+
+const customCafesData = JSON.parse(localStorage.getItem('customCafes')) || [];
+const customCafes = customCafesData.map((c, i) => ({
+  ...c,
+  id: 15 + i + 1, 
+  time: "9 AM - 11 PM"
+}));
+
+const allCafes = [...originalCafes, ...customCafes];
+
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id")) || 1;
+
+const cafe = allCafes.find(c => c.id === id);
+
+if (cafe) {
+  document.getElementById("restaurant-img").src = cafe.image;
+  document.getElementById("restaurant-name").textContent = cafe.name;
+  document.getElementById("restaurant-location").textContent = cafe.location;
+  document.getElementById("restaurant-time").textContent = cafe.time;
+
+  if(cafe.bill) {
+      document.getElementById("total").textContent = `₹${cafe.bill.total}`;
+      document.getElementById("discount").textContent = `₹${cafe.bill.discount}`;
+      document.getElementById("you-pay").textContent = `₹${cafe.bill.total - cafe.bill.discount}`;
+  }
+
+  document.getElementById("restaurant-map").src = cafe.map;
+
+  const offerBox = document.getElementById("offers");
+  const offerContainer = document.getElementById("offers-container");
+
+    if(cafe.offers && cafe.offers.length > 0) {
+        offerContainer.style.display = "block";
+        cafe.offers.forEach(o => {
+            const span = document.createElement("span");
+            span.className = "badge rounded-pill offer-badge";
+            span.textContent = o;
+            offerBox.appendChild(span);
+        });
+    }
+} else {
+    document.querySelector('.container').innerHTML = "<h2 class='text-center mt-5' style='color:#ccc;'>Café not found</h2>";
+}
+
+function goToBooking() {
+    const name = document.getElementById("restaurant-name").textContent;
+  
+    const priceText = document.getElementById("you-pay").textContent;
+    const price = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+
+    
+    window.location.href = `booking_page.html?name=${encodeURIComponent(name)}&price=${price}`;
+}
+</script>
+
+</body>
+</html>

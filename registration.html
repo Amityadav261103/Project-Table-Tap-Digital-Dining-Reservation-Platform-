@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard - Table Tap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* --- THEME OVERRIDES TO MATCH ORIGINAL LOOK --- */
+  body { font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #f5f5f5; }
+  /* Navbar */
+  .navbar-custom { background-color: #3e2723; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+  .logo-text { font-size: 1.5rem; font-weight: bold; color: #ffb74d !important; }
+  .nav-link-custom { color: #f5f5f5 !important; font-weight: 500; transition: color 0.3s; }
+  .nav-link-custom:hover { color: #ffb74d !important; }
+  .logo-img { height: 45px; width: 45px; border-radius: 50%; object-fit: cover; }
+  /* Cards & Containers */
+  .card-custom { background-color: #3e2723; color: #f5f5f5; border: none; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+  /* Buttons */
+  .btn-gold { background-color: #ffb74d; color: #3e2723; border-radius: 30px; font-weight: 600; border: none; padding: 0.8rem 1.5rem; transition: 0.3s; width: 100%; }
+  .btn-gold:hover { background-color: #ffa726; color: #3e2723; transform: translateY(-2px); }
+  .btn-danger-custom { background-color: #d32f2f; color: white; border-radius: 30px; font-weight: 600; padding: 0.8rem 1.5rem; border: none; transition: 0.3s; }
+  .btn-danger-custom:hover { background-color: #b71c1c; color: white; }
+  .btn-outline-gold { border: 2px solid #ffb74d; color: #ffb74d; border-radius: 30px; font-size: 1.1rem; padding: 0.8rem 2rem; background: #5d4037; transition: 0.3s;}
+  .btn-outline-gold:hover { background-color: #ffb74d; color: #3e2723; }
+  /* Forms */
+  .form-control-dark { background-color: #5d4037; border: 1px solid #795548; color: #fff; }
+  .form-control-dark:focus { background-color: #5d4037; border-color: #ffb74d; color: #fff; box-shadow: none; }
+  .form-label { color: #ccc; margin-top: 10px; }
+  /* Tags */
+  .tag-cafe { background: #8d6e63; color: white; font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; font-weight: bold;}
+  .tag-rest { background: #ffcc80; color: #3e2723; font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; font-weight: bold;}
+  /* Text colors */
+  .text-gold { color: #ffb74d; }
+  .added-item { background: #4e342e; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+  .profile-img-placeholder { width: 80px; height: 80px; border-radius: 50%; background: #ffb74d; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #3e2723; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-md navbar-custom py-3">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="home page.html">
+        <img src="Image Nov 12, 2025, 05_07_35 PM.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Table Tap</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="home page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="restaurant.html">Restaurants</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="cafe.html">Cafés</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4 text-gold" href="owner_registration.html">Owner Panel</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container my-5" style="max-width: 900px;">
+
+  <div class="card card-custom p-4 mb-4">
+    <div class="card-body d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+      <div class="d-flex flex-column flex-md-row align-items-center gap-3">
+        <div class="profile-img-placeholder">OP</div>
+        <div>
+          <h2 class="text-gold m-0">Owner Dashboard</h2>
+          <p class="text-white-50 m-0">Manage your listings</p>
+        </div>
+      </div>
+      <button class="btn btn-danger-custom" onclick="removeAccount()">Remove Account</button>
+    </div>
+  </div>
+
+  <div class="text-center mb-5">
+    <button class="btn btn-outline-gold" onclick="accessManagement()" style="max-width: 400px; width:100%;">Go to Management Dashboard</button>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-6">
+      <div class="card card-custom h-100">
+        <div class="card-body p-4">
+          <h3 class="text-gold border-bottom border-secondary pb-2">Add Café</h3>
+          <label class="form-label">Café Name</label>
+          <input type="text" id="cafeName" class="form-control form-control-dark" placeholder="e.g. Mocha Vibes">
+          <label class="form-label">Location</label>
+          <input type="text" id="cafeLoc" class="form-control form-control-dark" placeholder="e.g. Bandra West">
+          <label class="form-label">Image URL</label>
+          <input type="text" id="cafeImg" class="form-control form-control-dark" placeholder="https://...">
+          <label class="form-label">Tip % (Must be < 10%)</label>
+          <input type="number" id="cafeTip" class="form-control form-control-dark" max="9.9" step="0.1" placeholder="e.g. 5">
+          <button class="btn btn-gold mt-4" onclick="addCafe()">Add Café</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card card-custom h-100">
+        <div class="card-body p-4">
+          <h3 class="text-gold border-bottom border-secondary pb-2">Add Restaurant</h3>
+          <label class="form-label">Restaurant Name</label>
+          <input type="text" id="restName" class="form-control form-control-dark" placeholder="e.g. Spice Route">
+          <label class="form-label">Location</label>
+          <input type="text" id="restLoc" class="form-control form-control-dark" placeholder="e.g. Juhu">
+          <label class="form-label">Image URL</label>
+          <input type="text" id="restImg" class="form-control form-control-dark" placeholder="https://...">
+          <label class="form-label">Tip % (Must be < 10%)</label>
+          <input type="number" id="restTip" class="form-control form-control-dark" max="9.9" step="0.1" placeholder="e.g. 8">
+          <button class="btn btn-gold mt-4" onclick="addRestaurant()">Add Restaurant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-custom p-4">
+    <div class="card-body">
+      <h3 class="text-gold mb-4">Recently Added Listings</h3>
+      <div id="addedList" class="d-flex flex-column gap-2">
+        <p class="text-center text-white-50">No items added yet.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function accessManagement() {
+    alert("Access Denied");
+  }
+
+  function removeAccount() {
+    if(confirm("Are you sure? This will remove your added listings from the browser view.")) {
+      localStorage.removeItem('customCafes');
+      localStorage.removeItem('customRestaurants');
+      renderList();
+      alert("Account data removed.");
+    }
+  }
+
+  function addCafe() {
+    const name = document.getElementById('cafeName').value;
+    const loc = document.getElementById('cafeLoc').value;
+    const img = document.getElementById('cafeImg').value;
+    const tip = parseFloat(document.getElementById('cafeTip').value);
+
+    if(!name || !loc || !img || isNaN(tip)) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    if(tip >= 10) {
+      alert("Tip must be less than 10%.");
+      return;
+    }
+
+    const currentCafes = JSON.parse(localStorage.getItem('customCafes')) || [];
+    
+    const newCafe = {
+      name: name,
+      location: loc,
+      image: img,
+      tip: tip + "% Tip",
+      offers: ["Owner Special", "10% Off"],
+      bill: { total: 1000, discount: 100 },
+      map: "" 
+    };
+
+    currentCafes.push(newCafe);
+    localStorage.setItem('customCafes', JSON.stringify(currentCafes));
+    
+    alert("Café Added Successfully! Add another?");
+    clearInputs('cafe');
+    renderList();
+  }
+
+  function addRestaurant() {
+    const name = document.getElementById('restName').value;
+    const loc = document.getElementById('restLoc').value;
+    const img = document.getElementById('restImg').value;
+    const tip = parseFloat(document.getElementById('restTip').value);
+
+    if(!name || !loc || !img || isNaN(tip)) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    if(tip >= 10) {
+      alert("Tip must be less than 10%.");
+      return;
+    }
+
+    const currentRest = JSON.parse(localStorage.getItem('customRestaurants')) || [];
+
+    const newRest = {
+      name: name,
+      location: loc,
+      image: img,
+      tip: tip + "% Tip",
+     
+      offers: ["Grand Opening", "Flat ₹200 Off"],
+      bill: { total: 2000, discount: 200 },
+      map: ""
+    };
+
+    currentRest.push(newRest);
+    localStorage.setItem('customRestaurants', JSON.stringify(currentRest));
+
+    alert("Restaurant Added Successfully! Add another?");
+    clearInputs('rest');
+    renderList();
+  }
+
+  function clearInputs(type) {
+    if(type === 'cafe') {
+      document.getElementById('cafeName').value = '';
+      document.getElementById('cafeLoc').value = '';
+      document.getElementById('cafeImg').value = '';
+      document.getElementById('cafeTip').value = '';
+    } else {
+      document.getElementById('restName').value = '';
+      document.getElementById('restLoc').value = '';
+      document.getElementById('restImg').value = '';
+      document.getElementById('restTip').value = '';
+    }
+  }
+
+  function renderList() {
+    const listDiv = document.getElementById('addedList');
+    const cafes = JSON.parse(localStorage.getItem('customCafes')) || [];
+    const rests = JSON.parse(localStorage.getItem('customRestaurants')) || [];
+
+    if(cafes.length === 0 && rests.length === 0) {
+      listDiv.innerHTML = '<p class="text-center text-white-50">No items added yet.</p>';
+      return;
+    }
+
+    let html = '';
+    cafes.forEach(c => {
+      html += `
+        <div class="added-item d-flex justify-content-between align-items-center">
+          <span>${c.name} (${c.location})</span>
+          <span class="tag-cafe">Café</span>
+        </div>`;
+    });
+    rests.forEach(r => {
+      html += `
+        <div class="added-item d-flex justify-content-between align-items-center">
+          <span>${r.name} (${r.location})</span>
+          <span class="tag-rest">Restaurant</span>
+        </div>`;
+    });
+    listDiv.innerHTML = html;
+  }
+
+ 
+  renderList();
+</script>
+
+</body>
+</html>

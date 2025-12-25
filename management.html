@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Management | Table Tap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* --- THEME OVERRIDES --- */
+  body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #4e342e; color: #f5f5f5; }
+  /* Navbar */
+  .navbar-custom { background-color: #3e2723; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+  .logo-text { font-size: 1.5rem; font-weight: bold; color: #ffb74d !important; text-decoration: none;}
+  .nav-btn-custom { color: #f5f5f5; font-weight: 500; padding: 8px 15px; border-radius: 20px; transition: all 0.3s; border: 1px solid transparent; text-decoration: none; display: inline-block;}
+  .nav-btn-custom:hover { background-color: #5d4037; color: #ffb74d; border-color: #ffb74d; }
+  .btn-logout { background: #d32f2f; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 5px; font-weight: bold; transition: background 0.3s; }
+  .btn-logout:hover { background: #b71c1c; color: white; }
+
+  /* Sidebar Tabs */
+  .sidebar-card { background: #3e2723; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: none;}
+  .list-group-item-custom { background: transparent; border: none; color: #ccc; border-bottom: 1px solid #5d4037 !important; transition: 0.3s; text-align: left; padding: 1rem;}
+  .list-group-item-custom:hover { color: #ffb74d; background: #482e29 !important; padding-left: 1.5rem; }
+  .list-group-item-custom.active { color: #ffb74d; font-weight: bold; background: #4e342e !important; padding-left: 1.5rem; border-color: #5d4037 !important;}
+
+  /* Content Panels */
+  .content-panel-card { background: #3e2723; padding: 2rem; border-radius: 10px; min-height: 500px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: none; color: #f5f5f5;}
+  h2 { color: #ffb74d; border-bottom: 2px solid #5d4037; padding-bottom: 0.5rem; margin-top: 0; }
+
+  /* Tables */
+  .table-custom { color: #f5f5f5; }
+  .table-custom th { color: #ffb74d; background-color: #4e342e; border-bottom: 1px solid #5d4037; }
+  .table-custom td { border-bottom: 1px solid #5d4037; vertical-align: middle;}
+  .table-hover tbody tr:hover { background-color: #482e29; color: #f5f5f5; }
+
+  /* Forms & Profile */
+  .profile-pic { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid #ffb74d; }
+  .form-control-dark { background: #5d4037; border: 1px solid #795548; color: white; border-radius: 5px; }
+  .form-control-dark:disabled { background: #482e29; opacity: 0.7; }
+  .form-label-custom { color: #aaa; font-size: 0.9rem; }
+  .btn-gold-sm { background-color: #ffb74d; color: #3e2723; border: none; border-radius: 5px; padding: 8px 15px; font-weight: 600;}
+  .btn-danger-sm { background: #e53935; color: white; padding: 5px 10px; border-radius: 3px; font-size: 0.8rem; border: none; }
+
+  /* Helpers */
+  .text-gold { color: #ffb74d; }
+  .bg-role { background:#5d4037; padding:2px 8px; border-radius:4px; font-size:0.8rem; color:#ffb74d; }
+</style>
+</head>
+<body>
+
+<header class="sticky-top navbar-custom py-3">
+  <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <a href="home page.html" class="logo-text">Table Tap Admin</a>
+    <div class="d-flex flex-wrap justify-content-center gap-3 align-items-center">
+      <a href="restaurant.html" class="nav-btn-custom">Restaurants</a>
+      <a href="cafe.html" class="nav-btn-custom">Cafés</a>
+      <a href="Signup.html" class="nav-btn-custom">Sign Up</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="container my-5" style="max-width: 1200px;">
+  <div class="row g-4">
+    <div class="col-md-4 col-lg-3">
+      <div class="card sidebar-card">
+        <div class="list-group list-group-flush" id="adminTabs" role="tablist">
+          <button class="list-group-item list-group-item-action list-group-item-custom active" id="profile-tab" data-bs-toggle="pill" data-bs-target="#profile-panel" type="button" role="tab">Admin Profile</button>
+          <button class="list-group-item list-group-item-action list-group-item-custom" id="users-tab" data-bs-toggle="pill" data-bs-target="#users-panel" type="button" role="tab">Users & Owners</button>
+          <button class="list-group-item list-group-item-action list-group-item-custom" id="listings-tab" data-bs-toggle="pill" data-bs-target="#listings-panel" type="button" role="tab">Manage Listings</button>
+          <button class="list-group-item list-group-item-action list-group-item-custom" id="bookings-tab" data-bs-toggle="pill" data-bs-target="#bookings-panel" type="button" role="tab">All Bookings</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8 col-lg-9">
+      <div class="tab-content" id="adminTabContent">
+        
+        <div class="tab-pane fade show active content-panel-card" id="profile-panel" role="tabpanel">
+          <h2>My Profile</h2>
+          <div class="text-center mb-4">
+            <img id="adminImgDisplay" 
+                 src="WhatsApp Image 2025-11-30 at 8.11.52 PM.jpeg" 
+                 onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde'" 
+                 class="profile-pic" 
+                 alt="Admin Profile">
+          </div>
+          <div class="mb-3">
+            <label class="form-label-custom">Name</label>
+            <input type="text" id="adminName" class="form-control form-control-dark" disabled>
+          </div>
+          <div class="mb-3">
+            <label class="form-label-custom">Email</label>
+            <input type="email" id="adminEmail" class="form-control form-control-dark" disabled>
+          </div>
+          <div class="mb-3">
+            <label class="form-label-custom">Contact Info</label>
+            <input type="text" id="adminContact" class="form-control form-control-dark" disabled>
+          </div>
+          <button class="btn btn-gold-sm mt-2" onclick="alert('Edit functionality simulated.')">Edit Profile</button>
+        </div>
+
+        <div class="tab-pane fade content-panel-card" id="users-panel" role="tabpanel">
+          <h2>Registered Owners</h2>
+          <p class="text-white-50 small mb-3">(All owners from Sign Up page)</p>
+          <div class="table-responsive mb-5">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+              <tbody id="ownersBody"></tbody>
+            </table>
+          </div>
+
+          <h2>Registered Users</h2>
+          <p class="text-white-50 small mb-3">(All users from Sign Up page)</p>
+          <div class="table-responsive">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>Name</th><th>Email</th><th>Date Joined</th><th>Status</th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane fade content-panel-card" id="listings-panel" role="tabpanel">
+          <h2>Manage Custom Listings</h2>
+          <div class="table-responsive mt-4">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>Name</th><th>Type</th><th>Location</th><th>Action</th></tr></thead>
+              <tbody id="listingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane fade content-panel-card" id="bookings-panel" role="tabpanel">
+          <h2>User Bookings</h2>
+          <div class="table-responsive mt-4">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>User</th><th>Venue</th><th>Date & Time</th><th>Bill</th></tr></thead>
+              <tbody id="bookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function loadProfile() {
+    let admin = JSON.parse(localStorage.getItem('adminProfile')) || {
+      name: "Amit Kumar Yadav",
+      email: "akyadav151947@gmail.com",
+      contact: "+91 9876543210",
+      img: "WhatsApp Image 2025-11-30 at 8.11.52 PM.jpeg"
+    };
+    
+    admin.img = "WhatsApp Image 2025-11-30 at 8.11.52 PM.jpeg";
+    
+    localStorage.setItem('adminProfile', JSON.stringify(admin));
+
+    document.getElementById('adminName').value = admin.name;
+    document.getElementById('adminEmail').value = admin.email;
+    document.getElementById('adminContact').value = admin.contact;
+    document.getElementById('adminImgDisplay').src = admin.img;
+  }
+
+  function renderUsersAndOwners() {
+    let allOwners = JSON.parse(localStorage.getItem('ownerDatabase')) || [];
+    let ownersHTML = '';
+
+    allOwners.forEach((o, index) => {
+      ownersHTML += `<tr>
+        <td>${o.name}</td>
+        <td>${o.email}</td>
+        <td><span class="bg-role">Owner</span></td>
+        <td><button class="btn-danger-sm" onclick="removeAccount('owner', ${index})">Remove</button></td>
+      </tr>`;
+    });
+
+    if(allOwners.length === 0) {
+      ownersHTML = "<tr><td colspan='4' class='text-center text-white-50'>No owners registered yet.</td></tr>";
+    }
+    document.getElementById('ownersBody').innerHTML = ownersHTML;
+
+    let allUsers = JSON.parse(localStorage.getItem('userDatabase')) || [];
+    let usersHTML = '';
+
+    allUsers.forEach((u, index) => {
+      usersHTML += `<tr>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>${u.date || 'N/A'}</td>
+        <td><button class="btn-danger-sm" onclick="removeAccount('user', ${index})">Remove</button></td>
+      </tr>`;
+    });
+
+    if(allUsers.length === 0) {
+       usersHTML = `<tr><td colspan="4" class='text-center text-white-50'>No registered users found.</td></tr>`;
+    }
+    document.getElementById('usersBody').innerHTML = usersHTML;
+  }
+
+  function removeAccount(type, index) {
+    if(confirm("Permanently delete this account?")) {
+      let dbName = type === 'owner' ? 'ownerDatabase' : 'userDatabase';
+      let db = JSON.parse(localStorage.getItem(dbName));
+      db.splice(index, 1);
+      localStorage.setItem(dbName, JSON.stringify(db));
+      refreshData();
+    }
+  }
+
+  function renderListings() {
+    let cafes = JSON.parse(localStorage.getItem('customCafes')) || [];
+    let rests = JSON.parse(localStorage.getItem('customRestaurants')) || [];
+    let html = '';
+
+    cafes.forEach((c, i) => {
+      html += `<tr>
+        <td>${c.name}</td>
+        <td>Café</td>
+        <td>${c.location}</td>
+        <td><button class="btn-danger-sm" onclick="deleteListing('cafe', ${i})">Delete</button></td>
+      </tr>`;
+    });
+
+    rests.forEach((r, i) => {
+      html += `<tr>
+        <td>${r.name}</td>
+        <td>Restaurant</td>
+        <td>${r.location}</td>
+        <td><button class="btn-danger-sm" onclick="deleteListing('rest', ${i})">Delete</button></td>
+      </tr>`;
+    });
+
+    if(html === '') html = "<tr><td colspan='4' class='text-center text-white-50'>No listings added.</td></tr>";
+    document.getElementById('listingsBody').innerHTML = html;
+  }
+
+  function deleteListing(type, index) {
+    if(confirm("Delete this listing?")) {
+      let key = type === 'cafe' ? 'customCafes' : 'customRestaurants';
+      let list = JSON.parse(localStorage.getItem(key));
+      list.splice(index, 1);
+      localStorage.setItem(key, JSON.stringify(list));
+      refreshData();
+    }
+  }
+
+  function renderBookings() {
+    let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    let html = '';
+    
+    bookings.reverse().forEach(b => {
+      html += `<tr>
+        <td><strong>${b.userName}</strong><br><small class="text-white-50">${b.email}</small></td>
+        <td>${b.venueName}</td>
+        <td>${b.date} <br> <small>${b.time}</small></td>
+        <td class="text-gold">₹${b.billAmount}</td>
+      </tr>`;
+    });
+
+    if(bookings.length === 0) html = "<tr><td colspan='4' class='text-center text-white-50'>No bookings found.</td></tr>";
+    document.getElementById('bookingsBody').innerHTML = html;
+  }
+
+  function logout() {
+      window.location.href = 'login.html';
+  }
+
+  function refreshData() {
+    loadProfile();
+    renderUsersAndOwners();
+    renderListings();
+    renderBookings();
+  }
+ 
+  refreshData();
+  const tabEls = document.querySelectorAll('button[data-bs-toggle="pill"]')
+  tabEls.forEach(tabEl => {
+    tabEl.addEventListener('shown.bs.tab', function (event) {
+      refreshData();
+    })
+  });
+</script>
+
+</body>
+</html>

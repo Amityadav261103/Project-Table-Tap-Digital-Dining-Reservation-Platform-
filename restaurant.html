@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Our Available Restaurants - Mumbai</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+       /* --- THEME OVERRIDES --- */
+    body { margin: 0; font-family: 'Poppins', sans-serif; color: #f5f5f5; background-color: #4e342e; }
+    /* Navbar */
+    .navbar-custom { background-color: #3e2723; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+    .logo-text { font-size: 1.5rem; font-weight: bold; color: #ffb74d !important; }
+    .nav-link-custom { color: #f5f5f5 !important; font-weight: 500; transition: color 0.3s; }
+    .nav-link-custom:hover { color: #ffb74d !important; }
+    .logo-img { height: 45px; width: 45px; border-radius: 50%; object-fit: cover; }
+    /* Cards */
+    .card-custom { background-color: #3e2723; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; border: none; height: 100%;}
+    .card-custom:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.35); }
+    .card-img-top-custom { height: 200px; object-fit: cover; width: 100%;}
+    .card-title-custom { color: #ffb74d; font-size: 1.3rem; margin-top: 1rem;}
+    .card-text-custom { color: #ccc; font-size: 0.95rem; }
+    /* Buttons */
+    .btn-gold-pill { background-color: #ffb74d; color: #3e2723; border: none; padding: 0.6rem 1.4rem; font-size: 1rem; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.3s; text-decoration: none; font-weight: 500;}
+    .btn-gold-pill:hover { background-color: #ffa726; transform: translateY(-1px); color: #3e2723;}
+    /* Footer */
+    footer { background-color: #3e2723; color: #ffcc80; border-top: none; }
+    </style>
+</head>
+<body>
+
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-md navbar-custom py-3">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="home page.html">
+        <img src="Image Nov 12, 2025, 05_07_35 PM.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Table Tap</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="home page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="cafe.html">Cafe</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom ms-md-4" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-5" style="max-width: 1200px;">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="restaurant-list">
+        </div>
+</main>
+
+<footer class="text-center py-4 mt-auto">
+  <div class="container">
+    <p class="m-0">Thanks for visiting my web site</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const originalRestaurants = [
+    { id: 1, name: "Cray Craft", location: "Andheri East, Mumbai", image: "https://b.zmtcdn.com/data/pictures/1/19616411/6a8f5154246c3d2797e3921202d42835_featured_v2.jpg", tip: "6.2% Tip" },
+    { id: 2, name: "Neelkanth Restaurant", location: "Omkareshwar, Mumbai", image: "https://content.jdmagicbox.com/comp/omkareshwar/z3/9999p7280.7280.220522005649.y3z3/catalogue/neelkanth-restaurant-omkareshwar-omkareshwar-h-o-omkareshwar-2r00x7gxgg.jpg", tip: "7.4% Tip" },
+    { id: 3, name: "The Urban Lounge", location: "Bandra West, Mumbai", image: "https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg", tip: "8.6% Tip" },
+    { id: 4, name: "Trishna", location: "Fort, Mumbai", image: "https://b.zmtcdn.com/data/pictures/8/38928/21057c156e0465a98a5d70fafe7caa0d.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "10% Tip" },
+    { id: 5, name: "The Bombay Canteen", location: "Lower Parel", image: "https://b.zmtcdn.com/data/pictures/2/16541542/f21acb9177fa9530225aa94571728e6e.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "12% Tip" },
+    { id: 6, name: "Britannia & Co. Restaurant", location: "Fort, Mumbai", image: "https://b.zmtcdn.com/data/pictures/6/36296/7e47a1cbf4ed0578375589b6a7ab5e73.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "8% Tip" },
+    { id: 7, name: "Leopold Cafe", location: "Colaba", image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1", tip: "7% Tip" },
+    { id: 8, name: "Bademiya", location: "Colaba", image: "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg", tip: "5% Tip" },
+    { id: 9, name: "O Pedro", location: "Bandra West", image: "https://images.unsplash.com/photo-1551218808-94e220e084d2", tip: "11% Tip" },
+    { id:10, name: "Olive Bar & Kitchen", location: "Khar / Bandra", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", tip: "13% Tip" },
+    { id:11, name: "Yauatcha", location: "Bandra Kurla Complex", image: "https://b.zmtcdn.com/data/pictures/chains/5/39675/9788bc71d8141a9d4023b6e4cbc26be9.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "12% Tip" },
+    { id:12, name: "Masala Library", location: "BKC, Lower Parel", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", tip: "14% Tip" },
+    { id:13, name: "The Table", location: "Colaba", image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1", tip: "10% Tip" },
+    { id:14, name: "Prithvi Cafe", location: "Juhu", image: "https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg", tip: "6% Tip" },
+    { id:15, name: "Bombay Adda", location: "Andheri West", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", tip: "6% Tip" },
+    { id:16, name: "Gajalee", location: "Vile Parle / Juhu", image: "https://b.zmtcdn.com/data/pictures/6/35186/ab7a5b58740024fa44888dea405eab05.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "9% Tip" },
+    { id:17, name: "Mahesh Lunch Home", location: "Juhu", image: "https://b.zmtcdn.com/data/pictures/chains/1/32951/a1c5d7ceb1ac76b6c088064413e6742a.jpeg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "8% Tip" },
+    { id:18, name: "Café Mondegar", location: "Colaba", image: "https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg", tip: "5% Tip" },
+    { id:19, name: "Sardar Pav Bhaji (Tardeo)", location: "Tardeo", image: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg", tip: "0% Tip" },
+    { id:20, name: "Kyani & Co.", location: "Marine Lines", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", tip: "4% Tip" },
+    { id:21, name: "Cannon Pav Bhaji (Bandra)", location: "Bandra West", image: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg", tip: "0% Tip" },
+    { id:22, name: "Candies", location: "Bandra West", image: "https://b.zmtcdn.com/data/pictures/chains/7/37237/1ba9cb9dea17435a90986344db81b125.jpg?output-format=webp&fit=around|300:273&crop=300:273;*,*", tip: "5% Tip" },
+    { id:23, name: "Prakash Upahar / Swati Snacks", location: "Thane Road", image: "https://b.zmtcdn.com/data/reviews_photos/a20/6fd2e907b666f04578e28e7e0bc33a20_1599396970.JPG?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "3% Tip" },
+    { id:24, name: "Cafe Irani Chai", location: "Fort / Girgaon", image: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9", tip: "2% Tip" },
+    { id:25, name: "Masala Khan", location: "Andheri East", image: "https://b.zmtcdn.com/data/pictures/chains/6/21668796/1737004424e160dc28-ed86-4849-9a4e-35eaf29377ca.jpg?output-format=webp&fit=around|300:273&crop=300:273;*,*", tip: "7% Tip" },
+    { id:26, name: "The Bohri Kitchen", location: "Fort / Byculla", image: "https://b.zmtcdn.com/data/pictures/5/18216875/16e6674e05f20fc5339d353c81a4511a.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "9% Tip" },
+    { id:27, name: "Rajdhani Thali", location: "Multiple outlets", image: "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg", tip: "0% Tip" },
+    { id:28, name: "Shree Thaker Bhojanalay", location: "Kalbadevi", image: "https://b.zmtcdn.com/data/reviews_photos/f4e/b0af582f72392f7f5de6aebde4724f4e_1532956676.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "4% Tip" },
+    { id:29, name: "Woodside Inn", location: "Bandra", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836", tip: "10% Tip" },
+    { id:30, name: "Glocal Junction", location: "Santacruz", image: "https://b.zmtcdn.com/data/pictures/4/18447034/7039f697e78a0ee808054237fdc40297.jpg?fit=around|771.75:416.25&crop=771.75:416.25;*,*", tip: "6% Tip" }
+  ];
+
+ 
+  const customRestData = JSON.parse(localStorage.getItem('customRestaurants')) || [];
+
+  const customRest = customRestData.map((res, index) => ({
+    ...res,
+    id: originalRestaurants.length + index + 1 
+  }));
+
+
+  const allRestaurants = [...originalRestaurants, ...customRest];
+
+
+  const listContainer = document.getElementById("restaurant-list");
+  allRestaurants.forEach(res => {
+    const col = document.createElement("div");
+    col.className = "col";
+    col.innerHTML = `
+      <div class="card card-custom text-center h-100">
+          <img src="${res.image}" class="card-img-top card-img-top-custom" alt="${res.name}" onerror="this.src='https://b.zmtcdn.com/data/pictures/1/19616411/6a8f5154246c3d2797e3921202d42835_featured_v2.jpg'">
+          <div class="card-body d-flex flex-column">
+              <h3 class="card-title card-title-custom">${res.name}</h3>
+              <p class="card-text card-text-custom mb-1">${res.location}</p>
+              <p class="card-text card-text-custom mb-4">Bill + ${res.tip}</p>
+              <div class="mt-auto d-flex justify-content-center gap-2">
+                  <a href="Available Restaurants.html?id=${res.id}" class="btn btn-gold-pill">View</a>
+                  <a href="Available Restaurants.html?id=${res.id}#booking-section" class="btn btn-gold-pill">Book Now</a>
+              </div>
+          </div>
+      </div>
+    `;
+    listContainer.appendChild(col);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Table Tap</title>
+    <style>
+        /* ---------- Global Styles ---------- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #4e342e; /* Main background */
+            color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background-color: #3e2723;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffb74d;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: #f5f5f5;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffb74d;
+        }
+
+        /* ---------- Contact Content ---------- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            color: #ffb74d;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .contact-card {
+            background-color: #3e2723; /* Darker brown card */
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            border-top: 2px solid #ffb74d; /* Thin gold accent on top */
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Name Styling */
+        .contact-card h2 {
+            color: #ffb74d;
+            font-size: 1.8rem;
+            margin: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Separator Line */
+        .separator {
+            height: 1px;
+            background-color: #5d4037;
+            width: 80%;
+            margin: 0 auto 25px auto;
+        }
+
+        /* Info Text Styling */
+        .info-group {
+            margin-bottom: 20px;
+        }
+
+        .label {
+            display: block;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            display: block;
+            color: #e0e0e0;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        /* ---------- MOBILE RESPONSIVENESS FIX ---------- */
+        @media (max-width: 768px) {
+            /* 1. Stack the navbar vertically instead of hiding it */
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            /* 2. Ensure links wrap and are centered */
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                width: 100%;
+            }
+
+            /* 3. Reset margin for mobile */
+            .nav-links a {
+                margin-left: 0;
+                font-size: 0.95rem;
+                padding: 5px;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="Image Nov 12, 2025, 05_07_35 PM.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <a href="home page.html" class="logo-text">Table Tap</a>
+            </div>
+            <div class="nav-links">
+                <a href="home page.html">Home</a>
+                <a href="restaurant.html">Restaurants</a>
+                <a href="cafe.html">Cafés</a>
+            </div>
+        </nav>
+    </header>
+
+ 
+    <div class="main-content">
+        <h1 class="page-title">Get in Touch</h1>
+        
+        <div class="contact-container">
+            
+          
+            <div class="contact-card">
+                <h2>Amit Kumar Yadav</h2>
+                <div class="separator"></div>
+
+                <div class="info-group">
+                    <span class="label">Email:</span>
+                    <span class="value">amitkumaryadav26112003@gmail.com</span>
+                </div>
+
+                <div class="info-group">
+                    <span class="label">Phone:</span>
+                    <span class="value">+91 80971 67040</span>
+                </div>
+
+                <div class="info-group">
+                    <span class="label">Address:</span>
+                    <span class="value">123 Street, Mumbai, India</span>
+                </div>
+            </div>
+
+           
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
