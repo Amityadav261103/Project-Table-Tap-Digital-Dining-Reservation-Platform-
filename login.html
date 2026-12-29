@@ -74,7 +74,7 @@ function loginAsUser() {
       alert("User Login Successful!");
       localStorage.setItem("userData", JSON.stringify(foundUser));
       localStorage.setItem("isLoggedIn", "true");
-      window.location.href = "home page.html";
+      window.location.href = "index.html";
   } else {
       if(email === "akyadav151947@gmail.com" && pass === "321") { loginAsAdmin(); return; }
       
